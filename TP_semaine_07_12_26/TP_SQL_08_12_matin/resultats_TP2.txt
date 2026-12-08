@@ -1,0 +1,20 @@
+--------------
+USE villes
+--------------
+
+Query OK, 0 rows affected (0.002 sec)
+
+--------------
+-- Exercice 1
+--------------
+
+Query OK, 0 rows affected (0.002 sec)
+
+--------------
+SELECT ville_nom, ville_population_2012
+FROM villes_france_free
+ORDER BY ville_population_2012 DESC
+LIMIT 10
+--------------
+
+Bye
