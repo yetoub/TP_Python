@@ -2,13 +2,13 @@
 USE salesman
 --------------
 
-Query OK, 0 rows affected (0.003 sec)
+Query OK, 0 rows affected (0.002 sec)
 
 --------------
 -- Exercice 1
 --------------
 
-Query OK, 0 rows affected (0.001 sec)
+Query OK, 0 rows affected (0.003 sec)
 
 --------------
 SELECT salesman_id, name, city, commission
@@ -45,7 +45,7 @@ WHERE purch_amt BETWEEN 500 AND 4000
 |  70003 |   2480.40 | 2012-10-10 |        3009 |        5003 |
 |  70013 |   3045.60 | 2012-04-25 |        3002 |        5001 |
 +--------+-----------+------------+-------------+-------------+
-3 rows in set (0.004 sec)
+3 rows in set (0.003 sec)
 
 --------------
 -- Exercice 3
@@ -69,32 +69,32 @@ WHERE c.city <> s.city
 | Julian Green | London       | Nail Knite | Paris         |       0.13 |
 | Jozy Altidor | Moscow       | Paul Adam  | Rome          |       0.13 |
 +--------------+--------------+------------+---------------+------------+
-3 rows in set (0.005 sec)
+3 rows in set (0.004 sec)
 
 --------------
--- Ajout du vendeur OJ Simpsons (le DELETE évite un doublon si on relance le fichier)
+-- Ajout du vendeur OJ Simpsons
 --------------
 
-Query OK, 0 rows affected (0.001 sec)
+Query OK, 0 rows affected (0.002 sec)
 
 --------------
 DELETE FROM salesman WHERE salesman_id = 5017
 --------------
 
-Query OK, 0 rows affected (0.002 sec)
+Query OK, 1 row affected (0.051 sec)
 
 --------------
 INSERT INTO salesman (salesman_id, name, city, commission) VALUES
 (5017, 'OJ Simpsons', 'Florida', 0.15)
 --------------
 
-Query OK, 1 row affected (0.029 sec)
+Query OK, 1 row affected (0.018 sec)
 
 --------------
 -- Exercice 4
 --------------
 
-Query OK, 0 rows affected (0.002 sec)
+Query OK, 0 rows affected (0.001 sec)
 
 --------------
 SELECT o.ord_no, o.ord_date, o.purch_amt,
@@ -121,13 +121,13 @@ JOIN salesman s ON o.salesman_id = s.salesman_id
 |  70011 | 2012-08-17 |     75.29 | Jozy Altidor   |   200 | Paul Adam  |       0.13 |
 |  70009 | 2012-09-10 |    270.65 | Brad Guzan     |  NULL | Pit Alex   |       0.11 |
 +--------+------------+-----------+----------------+-------+------------+------------+
-12 rows in set (0.007 sec)
+12 rows in set (0.003 sec)
 
 --------------
 -- Exercice 5
 --------------
 
-Query OK, 0 rows affected (0.002 sec)
+Query OK, 0 rows affected (0.001 sec)
 
 --------------
 SELECT o.ord_no, o.purch_amt, o.ord_date,
@@ -154,7 +154,7 @@ JOIN salesman s ON o.salesman_id = s.salesman_id
 |  70011 |     75.29 | 2012-08-17 |        3003 | Jozy Altidor   | Moscow       |   200 |        5007 | Paul Adam  | Rome          |       0.13 |
 |  70009 |    270.65 | 2012-09-10 |        3001 | Brad Guzan     | London       |  NULL |        5005 | Pit Alex   | London        |       0.11 |
 +--------+-----------+------------+-------------+----------------+--------------+-------+-------------+------------+---------------+------------+
-12 rows in set (0.005 sec)
+12 rows in set (0.003 sec)
 
 --------------
 -- Exercice 6
@@ -185,6 +185,6 @@ ORDER BY o.ord_date
 | Fabian Johnson | Paris      |  70010 | 2012-10-10 |   1983.43 |
 | Geoff Cameron  | Berlin     |  70003 | 2012-10-10 |   2480.40 |
 +----------------+------------+--------+------------+-----------+
-12 rows in set (0.008 sec)
+12 rows in set (0.009 sec)
 
 Bye

@@ -19,7 +19,7 @@ JOIN salesman s ON c.salesman_id = s.salesman_id
 WHERE c.city <> s.city
   AND s.commission > 0.12;
 
--- Ajout du vendeur OJ Simpsons (le DELETE évite un doublon si on relance le fichier)
+-- Ajout du vendeur OJ Simpsons
 DELETE FROM salesman WHERE salesman_id = 5017;
 INSERT INTO salesman (salesman_id, name, city, commission) VALUES
 (5017, 'OJ Simpsons', 'Florida', 0.15);
