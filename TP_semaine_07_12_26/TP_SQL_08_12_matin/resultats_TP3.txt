@@ -2,13 +2,13 @@
 USE tp3
 --------------
 
-Query OK, 0 rows affected (0.004 sec)
+Query OK, 0 rows affected (0.009 sec)
 
 --------------
 -- Exercice 1
 --------------
 
-Query OK, 0 rows affected (0.002 sec)
+Query OK, 0 rows affected (0.004 sec)
 
 --------------
 SELECT *
