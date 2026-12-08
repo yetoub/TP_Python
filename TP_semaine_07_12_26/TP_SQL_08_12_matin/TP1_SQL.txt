@@ -1,0 +1,20 @@
+USE salesman;
+
+-- Exercice 1
+SELECT salesman_id, name, city, commission
+FROM salesman
+WHERE city IN ('Paris', 'Rome');
+
+-- Exercice 2
+SELECT ord_no, purch_amt, ord_date, customer_id, salesman_id
+FROM orders
+WHERE purch_amt BETWEEN 500 AND 4000
+  AND purch_amt NOT IN (948.50, 1983.43);
+
+-- Exercice 3
+SELECT c.cust_name AS client, c.city AS ville_client,
+       s.name AS vendeur, s.city AS ville_vendeur, s.commission
+FROM customer c
+JOIN salesman s ON c.salesman_id = s.salesman_id
+WHERE c.city <> s.city
+  AND s.commission > 0.12;
