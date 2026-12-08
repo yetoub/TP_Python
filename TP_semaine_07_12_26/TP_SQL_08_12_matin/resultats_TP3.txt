@@ -2,25 +2,19 @@
 USE tp3
 --------------
 
-Query OK, 0 rows affected (0.003 sec)
+Query OK, 0 rows affected (0.002 sec)
 
 --------------
 -- Exercice 1
 --------------
 
-Query OK, 0 rows affected (0.002 sec)
+Query OK, 0 rows affected (0.001 sec)
 
 --------------
 -- SHA1('test11') = 100c4e57374fc998e57164d4c0453bd3a4876a58
 --------------
 
 Query OK, 0 rows affected (0.001 sec)
-
---------------
--- (la fonction SHA1() n'existe plus dans MySQL 26.10)
---------------
-
-Query OK, 0 rows affected (0.002 sec)
 
 --------------
 SELECT *
@@ -40,7 +34,7 @@ WHERE prenom = 'Muriel'
 -- Exercice 2
 --------------
 
-Query OK, 0 rows affected (0.002 sec)
+Query OK, 0 rows affected (0.001 sec)
 
 --------------
 SELECT nom, COUNT(DISTINCT commande_id) AS nb_commandes
@@ -111,20 +105,20 @@ HAVING COUNT(DISTINCT commande_id) > 1
 | Produit E1 |            2 | 6,22        |
 | Produit FC |            2 | 10,21       |
 +------------+--------------+-------------+
-19 rows in set (0.006 sec)
+19 rows in set (0.007 sec)
 
 --------------
 -- Exercice 4
 --------------
 
-Query OK, 0 rows affected (0.001 sec)
+Query OK, 0 rows affected (0.003 sec)
 
 --------------
 UPDATE commande_ligne
 SET prix_total = quantite * prix_unitaire
 --------------
 
-Query OK, 120 rows affected (0.033 sec)
+Query OK, 120 rows affected (0.045 sec)
 Rows matched: 120  Changed: 120  Warnings: 0
 
 --------------
@@ -194,7 +188,7 @@ GROUP BY c.id, c.date_achat, cl.prenom, cl.nom
 | 47 | 2019-02-18 | Armel      | Vigneron  |        611.52 |
 | 48 | 2019-02-19 | Valentin   | Vespasien |       2637.18 |
 +----+------------+------------+-----------+---------------+
-48 rows in set (0.009 sec)
+48 rows in set (0.011 sec)
 
 --------------
 -- Exercice 6
@@ -210,7 +204,7 @@ JOIN (SELECT commande_id, SUM(prix_total) AS total
 SET c.cache_prix_total = t.total
 --------------
 
-Query OK, 48 rows affected (0.026 sec)
+Query OK, 48 rows affected (0.033 sec)
 Rows matched: 48  Changed: 48  Warnings: 0
 
 --------------
@@ -233,13 +227,13 @@ ORDER BY mois
 | 2019-01 | 21259.57 |
 | 2019-02 | 18616.68 |
 +---------+----------+
-2 rows in set (0.006 sec)
+2 rows in set (0.005 sec)
 
 --------------
 -- Exercice 8
 --------------
 
-Query OK, 0 rows affected (0.001 sec)
+Query OK, 0 rows affected (0.002 sec)
 
 --------------
 SELECT cl.id, cl.prenom, cl.nom,
@@ -265,13 +259,13 @@ LIMIT 10
 | 15 | Maris      | Buisson   |       2064.99 |
 | 13 | Jacinthe   | Langlois  |       1942.59 |
 +----+------------+-----------+---------------+
-10 rows in set (0.013 sec)
+10 rows in set (0.007 sec)
 
 --------------
 -- Exercice 9
 --------------
 
-Query OK, 0 rows affected (0.003 sec)
+Query OK, 0 rows affected (0.002 sec)
 
 --------------
 SELECT date_achat, ROUND(SUM(cache_prix_total), 2) AS montant
@@ -325,19 +319,19 @@ ORDER BY date_achat
 | 2019-02-18 |  611.52 |
 | 2019-02-19 | 2637.18 |
 +------------+---------+
-41 rows in set (0.006 sec)
+41 rows in set (0.004 sec)
 
 --------------
 -- Exercice 10
 --------------
 
-Query OK, 0 rows affected (0.003 sec)
+Query OK, 0 rows affected (0.002 sec)
 
 --------------
 ALTER TABLE commande ADD category INT
 --------------
 
-Query OK, 0 rows affected (0.102 sec)
+Query OK, 0 rows affected (0.149 sec)
 Records: 0  Duplicates: 0  Warnings: 0
 
 --------------
@@ -356,7 +350,7 @@ SET category = CASE
 END
 --------------
 
-Query OK, 48 rows affected (0.025 sec)
+Query OK, 48 rows affected (0.034 sec)
 Rows matched: 48  Changed: 48  Warnings: 0
 
 --------------
@@ -415,19 +409,19 @@ SELECT id, cache_prix_total, category FROM commande
 | 47 |           611.52 |        3 |
 | 48 |          2637.18 |        4 |
 +----+------------------+----------+
-48 rows in set (0.003 sec)
+48 rows in set (0.004 sec)
 
 --------------
 -- Exercice 12
 --------------
 
-Query OK, 0 rows affected (0.001 sec)
+Query OK, 0 rows affected (0.002 sec)
 
 --------------
 DROP TABLE IF EXISTS commande_category
 --------------
 
-Query OK, 0 rows affected, 1 warning (0.037 sec)
+Query OK, 0 rows affected (0.126 sec)
 
 --------------
 CREATE TABLE commande_category (
@@ -436,7 +430,7 @@ CREATE TABLE commande_category (
 )
 --------------
 
-Query OK, 0 rows affected (0.190 sec)
+Query OK, 0 rows affected (0.211 sec)
 
 --------------
 -- Exercice 13
@@ -452,7 +446,7 @@ INSERT INTO commande_category (id, descriptif) VALUES
 (4, 'Commandes de plus de 1 000 €')
 --------------
 
-Query OK, 4 rows affected (0.033 sec)
+Query OK, 4 rows affected (0.034 sec)
 Records: 4  Duplicates: 0  Warnings: 0
 
 --------------
@@ -467,13 +461,13 @@ SELECT * FROM commande_category
 |  3 | Commandes entre 500 € et 1 000 € |
 |  4 | Commandes de plus de 1 000 €       |
 +----+--------------------------------------+
-4 rows in set (0.003 sec)
+4 rows in set (0.005 sec)
 
 --------------
 -- Exercice 14
 --------------
 
-Query OK, 0 rows affected (0.001 sec)
+Query OK, 0 rows affected (0.004 sec)
 
 --------------
 DELETE l
@@ -482,14 +476,14 @@ JOIN commande c ON l.commande_id = c.id
 WHERE c.date_achat < '2019-02-01'
 --------------
 
-Query OK, 58 rows affected (0.022 sec)
+Query OK, 58 rows affected (0.032 sec)
 
 --------------
 DELETE FROM commande
 WHERE date_achat < '2019-02-01'
 --------------
 
-Query OK, 24 rows affected (0.018 sec)
+Query OK, 24 rows affected (0.026 sec)
 
 --------------
 SELECT COUNT(*) AS commandes_restantes FROM commande
@@ -500,6 +494,6 @@ SELECT COUNT(*) AS commandes_restantes FROM commande
 +---------------------+
 |                  24 |
 +---------------------+
-1 row in set (0.037 sec)
+1 row in set (0.025 sec)
 
 Bye
