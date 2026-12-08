@@ -1,0 +1,47 @@
+USE salesman;
+
+-- Exercice 1
+SELECT salesman_id, name, city, commission
+FROM salesman
+WHERE city IN ('Paris', 'Rome');
+
+-- Exercice 2
+SELECT ord_no, purch_amt, ord_date, customer_id, salesman_id
+FROM orders
+WHERE purch_amt BETWEEN 500 AND 4000
+  AND purch_amt NOT IN (948.50, 1983.43);
+
+-- Exercice 3
+SELECT c.cust_name AS client, c.city AS ville_client,
+       s.name AS vendeur, s.city AS ville_vendeur, s.commission
+FROM customer c
+JOIN salesman s ON c.salesman_id = s.salesman_id
+WHERE c.city <> s.city
+  AND s.commission > 0.12;
+
+-- Ajout du vendeur OJ Simpsons
+DELETE FROM salesman WHERE salesman_id = 5017;
+INSERT INTO salesman (salesman_id, name, city, commission) VALUES
+(5017, 'OJ Simpsons', 'Florida', 0.15);
+
+-- Exercice 4
+SELECT o.ord_no, o.ord_date, o.purch_amt,
+       c.cust_name AS client, c.grade,
+       s.name AS vendeur, s.commission
+FROM orders o
+JOIN customer c ON o.customer_id = c.customer_id
+JOIN salesman s ON o.salesman_id = s.salesman_id;
+
+-- Exercice 5
+SELECT o.ord_no, o.purch_amt, o.ord_date,
+       o.customer_id, c.cust_name, c.city AS ville_client, c.grade,
+       o.salesman_id, s.name AS vendeur, s.city AS ville_vendeur, s.commission
+FROM orders o
+JOIN customer c ON o.customer_id = c.customer_id
+JOIN salesman s ON o.salesman_id = s.salesman_id;
+
+-- Exercice 6
+SELECT c.cust_name, c.city, o.ord_no, o.ord_date, o.purch_amt
+FROM customer c
+LEFT JOIN orders o ON c.customer_id = o.customer_id
+ORDER BY o.ord_date;
