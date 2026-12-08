@@ -1,0 +1,103 @@
+USE tp3;
+
+-- Exercice 1
+-- SHA1('test11') = 100c4e57374fc998e57164d4c0453bd3a4876a58
+SELECT *
+FROM client
+WHERE prenom = 'Muriel'
+  AND password = '100c4e57374fc998e57164d4c0453bd3a4876a58';
+
+-- Exercice 2
+SELECT nom, COUNT(DISTINCT commande_id) AS nb_commandes
+FROM commande_ligne
+GROUP BY nom
+HAVING COUNT(DISTINCT commande_id) > 1;
+
+-- Exercice 3
+SELECT nom, COUNT(DISTINCT commande_id) AS nb_commandes,
+       GROUP_CONCAT(DISTINCT commande_id ORDER BY commande_id) AS commandes
+FROM commande_ligne
+GROUP BY nom
+HAVING COUNT(DISTINCT commande_id) > 1;
+
+-- Exercice 4
+UPDATE commande_ligne
+SET prix_total = quantite * prix_unitaire;
+
+-- Exercice 5
+SELECT c.id, c.date_achat, cl.prenom, cl.nom,
+       ROUND(SUM(l.prix_total), 2) AS montant_total
+FROM commande c
+JOIN client cl ON c.client_id = cl.id
+JOIN commande_ligne l ON l.commande_id = c.id
+GROUP BY c.id, c.date_achat, cl.prenom, cl.nom;
+
+-- Exercice 6
+UPDATE commande c
+JOIN (SELECT commande_id, SUM(prix_total) AS total
+      FROM commande_ligne
+      GROUP BY commande_id) t ON c.id = t.commande_id
+SET c.cache_prix_total = t.total;
+
+-- Exercice 7
+SELECT DATE_FORMAT(date_achat, '%Y-%m') AS mois,
+       ROUND(SUM(cache_prix_total), 2) AS montant
+FROM commande
+GROUP BY mois
+ORDER BY mois;
+
+-- Exercice 8
+SELECT cl.id, cl.prenom, cl.nom,
+       ROUND(SUM(c.cache_prix_total), 2) AS montant_total
+FROM client cl
+JOIN commande c ON c.client_id = cl.id
+GROUP BY cl.id, cl.prenom, cl.nom
+ORDER BY montant_total DESC
+LIMIT 10;
+
+-- Exercice 9
+SELECT date_achat, ROUND(SUM(cache_prix_total), 2) AS montant
+FROM commande
+GROUP BY date_achat
+ORDER BY date_achat;
+
+-- Exercice 10
+ALTER TABLE commande ADD category INT;
+
+-- Exercice 11
+UPDATE commande
+SET category = CASE
+    WHEN cache_prix_total < 200  THEN 1
+    WHEN cache_prix_total < 500  THEN 2
+    WHEN cache_prix_total < 1000 THEN 3
+    ELSE 4
+END;
+
+SELECT id, cache_prix_total, category FROM commande;
+
+-- Exercice 12
+DROP TABLE IF EXISTS commande_category;
+CREATE TABLE commande_category (
+    id INT UNSIGNED PRIMARY KEY,
+    descriptif VARCHAR(255) NOT NULL
+);
+
+-- Exercice 13
+INSERT INTO commande_category (id, descriptif) VALUES
+(1, 'Commandes de moins de 200 €'),
+(2, 'Commandes entre 200 € et 500 €'),
+(3, 'Commandes entre 500 € et 1 000 €'),
+(4, 'Commandes de plus de 1 000 €');
+
+SELECT * FROM commande_category;
+
+-- Exercice 14
+DELETE l
+FROM commande_ligne l
+JOIN commande c ON l.commande_id = c.id
+WHERE c.date_achat < '2019-02-01';
+
+DELETE FROM commande
+WHERE date_achat < '2019-02-01';
+
+SELECT COUNT(*) AS commandes_restantes FROM commande;
