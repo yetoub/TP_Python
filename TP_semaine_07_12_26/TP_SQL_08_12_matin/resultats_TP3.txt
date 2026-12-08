@@ -1,0 +1,20 @@
+--------------
+USE tp3
+--------------
+
+Query OK, 0 rows affected (0.004 sec)
+
+--------------
+-- Exercice 1
+--------------
+
+Query OK, 0 rows affected (0.002 sec)
+
+--------------
+SELECT *
+FROM client
+WHERE prenom = 'Muriel'
+  AND password = SHA1('test11')
+--------------
+
+Bye
