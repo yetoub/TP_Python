@@ -1,10 +1,12 @@
 USE tp3;
 
 -- Exercice 1
+-- SHA1('test11') = 100c4e57374fc998e57164d4c0453bd3a4876a58
+-- (la fonction SHA1() n'existe plus dans MySQL 26.10)
 SELECT *
 FROM client
 WHERE prenom = 'Muriel'
-  AND password = SHA1('test11');
+  AND password = '100c4e57374fc998e57164d4c0453bd3a4876a58';
 
 -- Exercice 2
 SELECT nom, COUNT(DISTINCT commande_id) AS nb_commandes
