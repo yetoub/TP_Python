@@ -1,2 +1,1 @@
-# TP_Python
-Depots des TP à l'IPSSI
+﻿# TP semaine du 07/12/26
